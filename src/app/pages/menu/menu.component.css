@@ -1,0 +1,229 @@
+/* ===========================
+   Page Layout & Typography
+   =========================== */
+/* ===========================
+   Windows 95 Menu Page Styles
+   =========================== */
+
+/* Main Container (Handled by Tailwind classes mostly, but specific tweaks here) */
+.retro-window {
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Fieldset Group Box */
+fieldset {
+    margin: 0;
+    min-width: 0;
+}
+
+legend {
+    background: #C0C0C0;
+    padding: 0 4px;
+}
+
+/* Images */
+.image-pixelated {
+    image-rendering: pixelated;
+}
+
+/* Mock Device Styles - Retrofied */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.sticky {
+    position: sticky;
+    top: 0;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Helper for the mock content */
+.skeleton-hero,
+.skeleton-text {
+    /* Kept basic structure but rely on HTML classes now */
+    background: #f1f5f9;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+/* ===========================
+   Concept Cards
+   =========================== */
+.concepts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    margin-bottom: 60px;
+}
+
+.concept-card {
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 32px;
+    transition: transform 0.3s ease;
+}
+
+.concept-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(99, 102, 241, 0.3);
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.concept-card h3 {
+    color: #e2e8f0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.concept-card p {
+    color: #94a3b8;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ===========================
+   Interactive Demo Section
+   =========================== */
+.demo-section {
+    background: rgba(15, 23, 42, 0.6);
+    border-radius: 24px;
+    padding: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+}
+
+.demo-header {
+    margin-bottom: 30px;
+}
+
+.demo-header h2 {
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.demo-controls {
+    margin-bottom: 30px;
+}
+
+.btn-toggle {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-toggle:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+
+.btn-toggle.active {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+/* The Mock Phone/Browser Window */
+.mock-device {
+    width: 100%;
+    max-width: 400px;
+    height: 500px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 30px;
+    border: 8px solid #334155;
+    position: relative;
+    overflow-y: auto;
+    /* Scrollable content */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Mock Navbar */
+.mock-navbar {
+    background: #1e293b;
+    padding: 15px 20px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.mock-navbar.sticky-active {
+    position: sticky;
+    top: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    background: rgba(30, 41, 59, 0.95);
+    backdrop-filter: blur(5px);
+}
+
+.nav-brand {
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-pill {
+    width: 30px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+/* Mock Content to enable scroll */
+.mock-content {
+    padding: 20px;
+    color: #334155;
+    text-align: left;
+}
+
+.skeleton-hero {
+    height: 150px;
+    background: #f1f5f9;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.skeleton-text {
+    height: 10px;
+    background: #f1f5f9;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+.skeleton-text.short {
+    width: 60%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .concepts-grid {
+        grid-template-columns: 1fr;
+    }
+}

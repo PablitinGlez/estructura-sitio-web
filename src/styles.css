@@ -1,0 +1,118 @@
+/* Fonts */
+@font-face {
+    font-family: 'General Sans';
+    src: url('assets/fonts/sans/GeneralSans-Medium.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'General Sans';
+    src: url('assets/fonts/sans/GeneralSans-Semibold.otf') format('opentype');
+    font-weight: 600;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Satoshi';
+    src: url('assets/fonts/satoshi/Satoshi-Light.otf') format('opentype');
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Satoshi';
+    src: url('assets/fonts/satoshi/Satoshi-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Satoshi';
+    src: url('assets/fonts/satoshi/Satoshi-Medium.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Satoshi';
+    src: url('assets/fonts/satoshi/Satoshi-Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Satoshi';
+    src: url('assets/fonts/satoshi/Satoshi-Black.otf') format('opentype');
+    font-weight: 900;
+    font-style: normal;
+}
+
+/* Global Body Styles */
+/* Global Body Styles - Windows 95 Classic */
+body {
+    background-color: #C0C0C0;
+    /* Classic Silver */
+    background-image: none;
+    /* Remove gradients */
+    font-family: 'MS Sans Serif', 'Segoe UI', sans-serif;
+    /* Pixelated-ish look */
+    color: #000000;
+    /* Black text */
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* Utils for Windows 95 Look */
+.win-outset {
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+    background: #C0C0C0;
+}
+
+.win-inset {
+    border-top: 2px solid #404040;
+    border-left: 2px solid #404040;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    background: #fff;
+}
+
+/* Button Reset & Win95 Style */
+button,
+.win-btn {
+    appearance: none;
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+    background: #C0C0C0;
+    color: #000;
+    padding: 2px 8px;
+    font-family: inherit;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:active,
+.win-btn:active,
+.win-btn.active {
+    border-top: 2px solid #404040;
+    border-left: 2px solid #404040;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    padding-top: 3px;
+    /* Simulates press */
+    padding-left: 9px;
+    padding-right: 7px;
+    padding-bottom: 1px;
+    outline: 1px dotted #000;
+    outline-offset: -4px;
+}
+
+/* Tailwind Directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

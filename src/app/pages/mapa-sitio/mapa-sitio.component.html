@@ -1,0 +1,123 @@
+<div class="p-4 max-w-5xl mx-auto font-sans text-black h-screen md:h-[80vh]">
+
+    <!-- Main Window: Regedit Style -->
+    <div class="retro-window win-outset p-1 bg-[#C0C0C0] h-full flex flex-col">
+
+        <!-- Title Bar -->
+        <div class="bg-[#000080] text-white px-2 py-0.5 flex justify-between items-center font-bold text-sm mb-1">
+            <span class="flex items-center gap-2">
+                <img src="assets/iconos-w/ic22.png" class="h-4 w-4" alt="Regedit">
+                Editor del Registro - [Equipo\HKEY_CURRENT_USER\Software\SitioWeb]
+            </span>
+            <div class="flex gap-0.5">
+                <button
+                    class="win-btn px-1 py-0 h-4 w-4 flex items-center justify-center text-[10px] leading-none">_</button>
+                <button
+                    class="win-btn px-1 py-0 h-4 w-4 flex items-center justify-center text-[10px] leading-none">□</button>
+                <button
+                    class="win-btn px-1 py-0 h-4 w-4 flex items-center justify-center text-[10px] leading-none">X</button>
+            </div>
+        </div>
+
+        <!-- Menu Bar -->
+        <div class="flex gap-4 px-2 py-0.5 text-sm mb-1 border-b border-gray-400 pb-1">
+            <span class="underline decoration-1 underline-offset-2">R</span>egistro
+            <span class="underline decoration-1 underline-offset-2">E</span>dicion
+            <span class="underline decoration-1 underline-offset-2">V</span>er
+            <span class="underline decoration-1 underline-offset-2">F</span>avoritos
+            <span class="underline decoration-1 underline-offset-2">A</span>yuda
+        </div>
+
+        <!-- Main Split Content -->
+        <div class="flex flex-1 gap-1 p-1 overflow-hidden">
+
+            <!-- Left Pane: The Tree -->
+            <div class="w-full md:w-1/2 win-inset bg-white p-2 overflow-y-auto">
+                <div class="tree-container font-mono text-sm">
+                    <!-- Root Node (My Computer) -->
+                    <div class="flex items-center gap-1 mb-1">
+                        <img src="assets/iconos-w/ic8.png" class="h-4 w-4 image-pixelated">
+                        <span>Mi PC</span>
+                    </div>
+
+                    <!-- Recursive Tree Start -->
+                    <ul class="ml-5 border-l border-dotted border-gray-400 pl-2">
+                        <ng-container
+                            *ngTemplateOutlet="nodeTemplate; context: { $implicit: sitemapData }"></ng-container>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Right Pane: List View (Optional/Decorative for Full Regedit feel) -->
+            <div class="hidden md:block md:w-1/2 win-inset bg-white p-2 overflow-y-auto">
+                <table class="w-full text-sm font-mono">
+                    <thead>
+                        <tr class="text-left border-b border-gray-300">
+                            <th class="w-1/3 pl-1">Nombre</th>
+                            <th class="w-1/3 pl-1">Tipo</th>
+                            <th class="w-1/3 pl-1">Datos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="hover:bg-[#000080] hover:text-white cursor-default">
+                            <td class="pl-1 text-red-600 font-bold">ab (Predeterminado)</td>
+                            <td class="pl-1">REG_SZ</td>
+                            <td class="pl-1">(valor no establecido)</td>
+                        </tr>
+                        <tr class="hover:bg-[#000080] hover:text-white cursor-default">
+                            <td class="pl-1 flex items-center gap-1"><img src="assets/iconos-w/ic23.png"
+                                    class="h-3 w-3"> Version</td>
+                            <td class="pl-1">REG_DWORD</td>
+                            <td class="pl-1">0x00000001 (1)</td>
+                        </tr>
+                        <tr class="hover:bg-[#000080] hover:text-white cursor-default">
+                            <td class="pl-1 flex items-center gap-1"><img src="assets/iconos-w/ic23.png"
+                                    class="h-3 w-3"> Theme</td>
+                            <td class="pl-1">REG_SZ</td>
+                            <td class="pl-1">"Classic_Win95"</td>
+                        </tr>
+                        <tr class="hover:bg-[#000080] hover:text-white cursor-default">
+                            <td class="pl-1 flex items-center gap-1"><img src="assets/iconos-w/ic23.png"
+                                    class="h-3 w-3"> Author</td>
+                            <td class="pl-1">REG_SZ</td>
+                            <td class="pl-1">"Gonzalo"</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- Status Bar -->
+        <div class="text-xs border-t border-gray-400 pt-1 px-1 text-gray-600">
+            Mi PC\HKEY_CURRENT_USER\Software\SitioWeb
+        </div>
+    </div>
+
+</div>
+
+<!-- Recursive Template -->
+<ng-template #nodeTemplate let-node>
+    <li class="relative">
+        <div class="flex items-center gap-1 py-0.5 hover:bg-[#000080] hover:text-white cursor-pointer px-1 group">
+
+            <!-- Icon Logic based on level/type -->
+            <img *ngIf="!node.children" src="assets/iconos-w/ic23.png" class="h-4 w-4 image-pixelated"> <!-- File -->
+            <img *ngIf="node.children" src="assets/iconos-w/ic4.png" class="h-4 w-4 image-pixelated"> <!-- Folder -->
+
+            <a *ngIf="node.path" [routerLink]="node.path"
+                class="node-link no-underline text-black block w-full group-hover:text-white">
+                {{ node.title }}
+            </a>
+            <span *ngIf="!node.path" class="node-text block w-full text-black group-hover:text-white">{{ node.title
+                }}</span>
+        </div>
+
+        <!-- Children -->
+        <ul *ngIf="node.children && node.children.length > 0" class="ml-5 border-l border-dotted border-gray-400 pl-2">
+            <ng-container *ngFor="let child of node.children">
+                <ng-container *ngTemplateOutlet="nodeTemplate; context: { $implicit: child }"></ng-container>
+            </ng-container>
+        </ul>
+    </li>
+</ng-template>

@@ -1,0 +1,58 @@
+<div class="retro-container">
+
+    <div class="retro-header">
+        <h1 class="blink-text">⚠️ Elementos Fundamentales del Sitio ⚠️</h1>
+        <p>Bienvenido al Cyber-Espacio de Aprendizaje v1.0</p>
+    </div>
+
+    <div class="retro-layout">
+
+        <!-- Left Side: The "Website" Anatomy -->
+        <div class="anatomy-viewer">
+            <div class="site-block header-block" (click)="selectElement('header')"
+                [class.active]="selectedElement?.id === 'header'">
+                <span class="block-label">CABECERA (HEADER)</span>
+                <span class="click-hint">Click para ver más</span>
+            </div>
+
+            <div class="site-block body-block" (click)="selectElement('body')"
+                [class.active]="selectedElement?.id === 'body'">
+                <span class="block-label">CUERPO (BODY)</span>
+                <div class="body-content-lines">
+                    <div class="line"></div>
+                    <div class="line"></div>
+                    <div class="line"></div>
+                </div>
+            </div>
+
+            <div class="site-block footer-block" (click)="selectElement('footer')"
+                [class.active]="selectedElement?.id === 'footer'">
+                <span class="block-label">PIE DE PÁGINA (FOOTER)</span>
+            </div>
+        </div>
+
+        <!-- Right Side: The "Info Card" -->
+        <div class="info-panel">
+            <div class="retro-card win-outset" *ngIf="selectedElement; else emptyState">
+                <div class="card-bar">
+                    <span>INFO-SYS.EXE</span>
+                    <button class="close-btn win-btn" (click)="selectedElement = null">X</button>
+                </div>
+                <div class="card-content">
+                    <img [src]="selectedElement.iconPath" class="retro-icon" [alt]="selectedElement.name">
+                    <h2>{{ selectedElement.name }}</h2>
+                    <hr>
+                    <p>{{ selectedElement.description }}</p>
+                </div>
+            </div>
+
+            <ng-template #emptyState>
+                <div class="retro-placeholder">
+                    <p>&lt;-- Selecciona una parte del sitio para analizar sus datos.</p>
+                </div>
+            </ng-template>
+        </div>
+
+    </div>
+
+</div>

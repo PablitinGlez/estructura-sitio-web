@@ -1,0 +1,52 @@
+<div class="flex h-[80vh] bg-[#C0C0C0] p-1 font-sans select-none flex-col">
+    <!-- Menu Bar Info -->
+    <div class="flex gap-4 px-2 py-0.5 text-xs mb-1 bg-[#C0C0C0]">
+        <span>Archivo</span> <span>Edición</span> <span>Ver</span> <span>Imagen</span> <span>Opciones</span>
+        <span>Ayuda</span>
+    </div>
+
+    <div class="flex flex-1 gap-1 overflow-hidden">
+
+        <!-- Left Sidebar (Tools & Colors) -->
+        <div class="w-16 flex flex-col gap-2">
+            <!-- Tools (Mockup) -->
+            <div class="win-inset bg-[#C0C0C0] p-1 grid grid-cols-2 gap-0.5">
+                <div class="w-6 h-6 win-btn active">✏️</div>
+                <div class="w-6 h-6 win-btn">🪣</div>
+                <div class="w-6 h-6 win-btn">✒️</div>
+                <div class="w-6 h-6 win-btn">🔍</div>
+                <div class="w-6 h-6 win-btn">✂️</div>
+                <div class="w-6 h-6 win-btn">⬜</div>
+            </div>
+
+            <!-- Brush Size -->
+            <div class="win-inset bg-white h-12 flex items-center justify-center p-1">
+                <div class="w-full text-center text-xs">Size: {{ brushSize }}</div>
+            </div>
+
+            <!-- Colors Palette -->
+            <div class="win-inset bg-[#C0C0C0] p-1 grid grid-cols-2 gap-[1px]">
+                @for (color of colors; track color) {
+                <div class="w-6 h-6 border bg-gray-200 cursor-pointer hover:scale-110 active:scale-95"
+                    [style.background-color]="color" [class.ring-2]="currentColor === color"
+                    [class.ring-black]="currentColor === color" (click)="setColor(color)">
+                </div>
+                }
+            </div>
+        </div>
+
+        <!-- Main Canvas Area -->
+        <div class="flex-1 win-inset bg-[#808080] p-2 overflow-auto relative">
+            <canvas #canvas class="bg-white cursor-crosshair shadow-lg" (mousedown)="startDrawing($event)"
+                (mousemove)="draw($event)" (mouseup)="stopDrawing()" (mouseleave)="stopDrawing()">
+            </canvas>
+        </div>
+
+    </div>
+
+    <!-- Status Bar -->
+    <div class="mt-1 border border-inset p-0.5 text-xs text-gray-600">
+        Para ayuda, haga clic en Temas de ayuda en el menú Ayuda.
+    </div>
+
+</div>

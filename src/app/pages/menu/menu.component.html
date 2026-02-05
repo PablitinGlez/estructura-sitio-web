@@ -1,0 +1,99 @@
+<div class="p-4 max-w-4xl mx-auto font-sans text-black">
+
+    <!-- Main Window: Help System Style -->
+    <div class="retro-window win-outset p-1 bg-[#C0C0C0]">
+        <!-- Title Bar -->
+        <div class="bg-[#000080] text-white px-2 py-0.5 flex justify-between items-center font-bold text-sm mb-4">
+            <span class="flex items-center gap-2">
+                <img src="assets/iconos-w/ic23.png" class="h-4 w-4" alt="Help">
+                Ayuda de Navegación - Menús
+            </span>
+            <button
+                class="win-btn px-1 py-0 h-4 w-4 flex items-center justify-center text-[10px] leading-none">X</button>
+        </div>
+
+        <div class="flex flex-col md:flex-row gap-4 px-2 pb-2">
+
+            <!-- Left Panel: Icon + Intro -->
+            <div class="md:w-1/3 flex flex-col items-center text-center gap-4">
+                <img src="assets/iconos-w/ic19.png" class="w-24 h-24 image-pixelated" alt="Compass">
+                <div class="win-inset p-2 bg-white text-sm">
+                    <p><strong>Los menús son el mapa.</strong></p>
+                    <p class="mt-2 text-gray-600">Sin ellos, el usuario está perdido en el ciberespacio.</p>
+                </div>
+            </div>
+
+            <!-- Right Panel: Concepts & Demo -->
+            <div class="md:w-2/3 flex flex-col gap-6">
+
+                <!-- Concept Cards (Group Box Style) -->
+                <fieldset class="border-2 border-white border-l-[#808080] border-t-[#808080] p-3">
+                    <legend class="px-2 text-sm">Tipos de Menú</legend>
+
+                    <div class="flex gap-4 mb-4">
+                        <img src="assets/iconos-w/ic1.png" class="w-8 h-8" alt="Anchor">
+                        <div>
+                            <h3 class="font-bold text-sm">Menú Persistente</h3>
+                            <p class="text-xs">Siempre visible, como esta barra lateral.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <img src="assets/iconos-w/ic12.png" class="w-8 h-8" alt="Pin">
+                        <div>
+                            <h3 class="font-bold text-sm">Menú Fijo (Sticky)</h3>
+                            <p class="text-xs">Se "pega" al borde al hacer scroll.</p>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Interactive Demo (Dialog Style) -->
+                <div class="win-outset p-2 bg-[#C0C0C0]">
+                    <div class="flex justify-between items-center mb-2">
+                        <h4 class="font-bold text-sm">Simulación de Dispositivo</h4>
+                        <button class="win-btn text-xs px-2 py-1 flex items-center gap-1" [class.active]="isSticky"
+                            (click)="toggleSticky()">
+                            <span class="w-2 h-2 rounded-full" [class.bg-green-500]="isSticky"
+                                [class.bg-gray-400]="!isSticky"></span>
+                            {{ isSticky ? 'Modo Sticky: ON' : 'Modo Sticky: OFF' }}
+                        </button>
+                    </div>
+
+                    <!-- Mock Device - Bezel -->
+                    <div class="win-inset bg-[#808080] p-4 h-[300px] overflow-hidden relative flex justify-center">
+                        <!-- Screen -->
+                        <div
+                            class="bg-white w-[200px] h-full shadow-lg overflow-y-auto relative no-scrollbar border border-black">
+
+                            <!-- Mock Navbar -->
+                            <div class="bg-[#000080] text-white p-2 flex justify-between items-center transition-all duration-300 z-10 w-full"
+                                [class.sticky]="isSticky" [class.top-0]="isSticky">
+                                <span class="font-bold text-xs">MySite</span>
+                                <div class="flex gap-1">
+                                    <div class="w-2 h-2 bg-white rounded-sm"></div>
+                                    <div class="w-2 h-2 bg-white rounded-sm"></div>
+                                </div>
+                            </div>
+
+                            <!-- Mock Content -->
+                            <div class="p-2 space-y-2">
+                                <div class="h-20 bg-gray-200 border border-gray-400"></div>
+                                <div class="h-2 w-3/4 bg-gray-200"></div>
+                                <div class="h-2 w-full bg-gray-200"></div>
+                                <div class="h-2 w-5/6 bg-gray-200"></div>
+                                <div class="h-20 bg-gray-200 border border-gray-400 mt-4 opacity-50"></div>
+                                <div class="h-2 w-full bg-gray-200"></div>
+                                <div class="h-2 w-full bg-gray-200"></div>
+                                <div class="h-2 w-full bg-gray-200"></div>
+                                <div class="h-20 bg-gray-200 border border-gray-400 mt-4 opacity-30"></div>
+                                <div class="h-2 w-full bg-gray-200"></div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

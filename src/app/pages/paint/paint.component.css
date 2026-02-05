@@ -1,0 +1,6 @@
+canvas {
+    width: 600px;
+    /* Fixed size for simulation feel */
+    height: 480px;
+    touch-action: none;
+}

@@ -1,0 +1,13 @@
+:host {
+    display: block;
+    background-color: black;
+    height: 100%;
+}
+
+.caret-block {
+    caret-color: #00FF00;
+    caret-shape: block;
+    /* Works in some browsers */
+}
+
+/* Fallback for block caret simulation could be complex, sticking to native */

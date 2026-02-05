@@ -1,0 +1,149 @@
+<div class="h-[85vh] flex items-center justify-center font-sans text-black p-4">
+
+    <!-- Setup Wizard Window -->
+    <div class="retro-window win-outset bg-[#C0C0C0] w-full max-w-2xl flex flex-col shadow-2xl h-[500px]">
+
+        <!-- Title Bar -->
+        <div
+            class="bg-[#000080] text-white px-2 py-0.5 flex justify-between items-center font-bold text-sm select-none">
+            <span class="flex items-center gap-2">
+                <img src="assets/iconos-w/ic2.png" class="h-4 w-4" alt="Setup">
+                Instalación de Conocimiento - Estructura Web 1.0
+            </span>
+            <button
+                class="win-btn px-1 py-0 h-4 w-4 flex items-center justify-center text-[10px] leading-none">X</button>
+        </div>
+
+        <!-- Content Area (Split) -->
+        <div class="flex flex-1 p-1 overflow-hidden">
+
+            <!-- Sidebar Image (Left) -->
+            <div
+                class="w-1/3 bg-[#000080] flex flex-col justify-between p-4 text-white relative overflow-hidden win-inset select-none">
+                <div class="z-10">
+                    <h2 class="font-bold text-xl mb-2">
+                        @if (step === 1) { Bienvenido }
+                        @else if (step === 2) { Componentes }
+                        @else { Instalando... }
+                    </h2>
+                    <p class="text-xs italic opacity-80">
+                        @if (step === 1) { El asistente de instalación le guiará por los conceptos web. }
+                        @else if (step === 2) { Seleccione los componentes que desea aprender. }
+                        @else { El sistema está copiando los archivos de conocimiento a su cerebro. }
+                    </p>
+                </div>
+
+                <!-- Decorative Graphic -->
+                <img src="assets/iconos-w/ic1.png"
+                    class="absolute -bottom-10 -right-10 w-48 h-48 opacity-20 image-pixelated">
+
+                <div class="z-10 text-[10px] font-mono mt-auto">
+                    @if (step === 1) { Setup is initializing... }
+                    @else if (step === 2) { Checking system requirements... }
+                    @else { C:\Windows\System32\Knowledge.dll }
+                </div>
+            </div>
+
+            <!-- Content (Right) -->
+            <div class="w-2/3 p-6 flex flex-col justify-start relative">
+
+                <!-- STEP 1: WELCOME -->
+                <div *ngIf="step === 1" class="animate-fadeIn">
+                    <h1 class="font-bold text-lg mb-4">Bienvenido al Curso de Arquitectura Web</h1>
+                    <p class="mb-4 text-sm leading-relaxed">
+                        Este programa interactivo está diseñado para instalar en su memoria los conocimientos
+                        fundamentales sobre la <strong>Estructura y Diseño Web</strong>.
+                    </p>
+                    <p class="mb-4 text-sm leading-relaxed">
+                        Es altamente recomendable que cierre todos los demás programas distractores (TikTok, Instagram)
+                        antes de continuar.
+                    </p>
+                    <p class="text-xs text-gray-600 mt-8">
+                        Haga clic en "Siguiente" para continuar.
+                    </p>
+                </div>
+
+                <!-- STEP 2: CHECKLIST -->
+                <div *ngIf="step === 2" class="animate-fadeIn">
+                    <h1 class="font-bold text-lg mb-4">Selección de Componentes</h1>
+                    <p class="mb-4 text-sm leading-relaxed">
+                        Marque los temas que desea instalar (Se recomienda todo):
+                    </p>
+
+                    <!-- Dynamic Feature List -->
+                    <div class="win-inset bg-white p-2 h-48 overflow-y-auto mb-4 select-none">
+                        <ul class="text-sm space-y-2">
+                            @for (comp of components; track comp.name) {
+                            <li class="flex items-center gap-2 hover:bg-[#000080] hover:text-white px-1 cursor-pointer"
+                                (click)="comp.selected = !comp.selected">
+                                <input type="checkbox" [checked]="comp.selected"
+                                    class="accent-[#008080] pointer-events-none">
+                                <span class="font-bold">{{ comp.name }}</span>
+                            </li>
+                            }
+                        </ul>
+                    </div>
+
+                    <div class="border border-gray-400 p-2 bg-gray-100 flex gap-2">
+                        <div class="bg-white border border-black h-full w-full p-1">
+                            <div class="text-[10px] font-mono leading-tight">
+                                Espacio requerido: 40MB<br>
+                                Espacio disponible: ∞
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3: INSTALLING -->
+                <div *ngIf="step === 3" class="animate-fadeIn">
+                    <h1 class="font-bold text-lg mb-4">
+                        {{ progress < 100 ? 'Instalando...' : 'Instalación Completa' }} </h1>
+                            <p class="mb-4 text-sm leading-relaxed">
+                                El asistente está copiando los archivos al sistema.
+                            </p>
+                            <p
+                                class="mb-8 text-sm leading-relaxed font-mono bg-gray-100 p-2 border border-inset h-16 overflow-hidden">
+                                {{ installStatus }}
+                            </p>
+
+                            <!-- Real Simulated Progress Bar -->
+                            <div class="mb-2">
+                                <div class="text-xs mb-1">Progreso general: {{ progress }}%</div>
+                                <div class="win-inset bg-white h-6 p-0.5 relative overflow-hidden">
+                                    <div class="h-full bg-[#000080] transition-all duration-300 ease-out"
+                                        [style.width.%]="progress"></div>
+
+                                    <!-- Blocks style overlay -->
+                                    <div class="absolute top-0 left-0 w-full h-full flex gap-0.5 p-0.5">
+                                        @for (i of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]; track i) {
+                                        <div class="h-full w-2 bg-transparent border-r border-white/20"></div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom Actions -->
+        <div class="border-t border-gray-400 p-2 flex justify-between items-center bg-[#C0C0C0]">
+            <div class="text-[10px] px-2 border border-gray-500 bg-[#C0C0C0] shadow-inner w-32 truncate">
+                @if (step === 3) { Installing... } @else { v1.0.1998 }
+            </div>
+            <div class="flex gap-2">
+                <button class="win-btn px-4 py-1 text-sm disabled:opacity-50 min-w-[80px]" (click)="back()"
+                    [disabled]="step === 1">
+                    &lt; Atrás
+                </button>
+                <div class="relative">
+                    <button class="win-btn px-4 py-1 text-sm font-bold border-2 border-black min-w-[80px]"
+                        (click)="next()">
+                        {{ step === 3 ? 'Finalizar' : 'Siguiente >' }}
+                    </button>
+                </div>
+                <button class="win-btn px-4 py-1 text-sm ml-2 min-w-[80px]">Cancelar</button>
+            </div>
+        </div>
+
+    </div>

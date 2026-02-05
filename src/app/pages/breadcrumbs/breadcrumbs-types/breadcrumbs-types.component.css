@@ -1,0 +1,534 @@
+.breadcrumbs-page {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px 24px;
+}
+
+/* ===========================
+   SECCIÓN 1: Introducción
+   =========================== */
+.intro-section {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.page-title {
+    font-size: 3.5rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0 0 24px 0;
+    font-family: 'General Sans', 'Inter', sans-serif;
+}
+
+.intro-text {
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+/* ===========================
+   SECCIÓN 2: Tipos (Cards)
+   =========================== */
+.types-section {
+    margin-bottom: 80px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 500;
+    color: #ffffff;
+    text-align: center;
+    margin: 0 0 16px 0;
+    font-family: 'General Sans', 'Inter', sans-serif;
+}
+
+.section-subtitle {
+    font-size: 1.125rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+    margin: 0 0 48px 0;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 32px;
+}
+
+/* ===========================
+   Rules Section (Clean Grid)
+   =========================== */
+.rules-grid-clean {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    max-width: 900px;
+    margin: 40px auto 0;
+}
+
+.clean-rule-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 24px;
+    transition: all 0.2s ease;
+}
+
+.clean-rule-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(99, 102, 241, 0.4);
+    transform: translateY(-4px);
+}
+
+.rule-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.rule-icon {
+    font-size: 1.5rem;
+}
+
+.rule-header h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: #fff;
+    font-weight: 600;
+}
+
+.clean-rule-card p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #94a3b8;
+    line-height: 1.5;
+    padding-left: 36px;
+}
+
+/* ===========================
+   Benefits Section (List Layout)
+   =========================== */
+.benefits-list-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: 40px auto 0;
+}
+
+.benefit-row-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0%, transparent 100%);
+    border-left: 3px solid rgba(99, 102, 241, 0.3);
+    padding: 20px;
+    border-radius: 0 12px 12px 0;
+    transition: all 0.2s;
+}
+
+.benefit-row-item:hover {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
+    border-left-color: #6366f1;
+}
+
+.benefit-icon-wrapper {
+    font-size: 2rem;
+    min-width: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.benefit-text h3 {
+    margin: 0 0 6px 0;
+    color: #e2e8f0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.benefit-text p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* ===========================
+   Comparison Section (Split View)
+   =========================== */
+.comparison-container {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0;
+    background: rgba(15, 23, 42, 0.6);
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+    margin-top: 40px;
+}
+
+.comparison-col {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.comparison-col.correct {
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.1) 0%, transparent 100%);
+}
+
+.comparison-col.incorrect {
+    background: linear-gradient(180deg, rgba(239, 68, 68, 0.1) 0%, transparent 100%);
+}
+
+/* ===========================
+   Windows 95 Explorer Styles
+   =========================== */
+
+/* Sidebar Tree View */
+.tree-view ul {
+    list-style: none;
+    /* Already handles padding classes in HTML */
+}
+
+/* Specific Tweak for Pixelated Images */
+.image-pixelated {
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+/* File Grid Items */
+.folder-item:active span.folder-name {
+    background: #000080;
+    color: white;
+    outline: 1px dotted #ffffff;
+}
+
+.folder-item span.folder-name {
+    border: 1px dotted transparent;
+}
+
+.folder-item:hover span.folder-name {
+    text-decoration: underline;
+}
+
+/* Scrollbar Tweaks (Webkit only) to look a bit chunkier */
+::-webkit-scrollbar {
+    width: 16px;
+    background: #dfdfdf;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c0c0c0;
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+}
+
+::-webkit-scrollbar-button {
+    background: #c0c0c0;
+    width: 16px;
+    height: 16px;
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+}
+
+/* Content Area */
+.content-area {
+    /* Main white area */
+    font-family: 'MS Sans Serif', sans-serif;
+}
+
+.col-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.status-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.col-header h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.correct h3 {
+    color: #34d399;
+}
+
+.incorrect h3 {
+    color: #f87171;
+}
+
+.versus-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 1.5rem;
+    font-style: italic;
+    width: 60px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.comparison-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+}
+
+.comparison-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: #cbd5e1;
+    text-align: center;
+}
+
+.comparison-list li:last-child {
+    border-bottom: none;
+}
+
+/* ===========================
+   Errors Section (Warning Cards)
+   =========================== */
+.pitfalls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.pitfall-card {
+    background: rgba(255, 50, 50, 0.05);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-radius: 12px;
+    padding: 24px;
+    transition: all 0.2s;
+}
+
+.pitfall-card:hover {
+    background: rgba(255, 50, 50, 0.08);
+    border-color: rgba(239, 68, 68, 0.4);
+}
+
+.pitfall-header {
+    color: #fca5a5;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pitfall-card p {
+    color: #e2e8f0;
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* ===========================
+   SECCIÓN 7: Ejemplo Interactivo
+   =========================== */
+.example-section {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.example-description {
+    font-size: 1.125rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0 0 24px 0;
+}
+
+.example-callout {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 24px 32px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(139, 92, 246, 0.1));
+    border: 2px solid rgba(99, 102, 241, 0.3);
+    border-radius: 12px;
+}
+
+.example-callout p {
+    margin: 0;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+}
+
+/* ===========================
+   Responsive
+   =========================== */
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 2.5rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .cards-grid,
+    .pitfalls-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .benefits-bento {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .bento-side {
+        flex-direction: column;
+    }
+
+    .comparison-container {
+        grid-template-columns: 1fr;
+    }
+
+    .versus-divider {
+        width: 100%;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.05);
+    }
+}
+
+/* ===========================
+   Interactive Demo
+   =========================== */
+.interactive-demo {
+    background: #0f111a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 800px;
+    margin: 32px auto 0;
+    text-align: left;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.demo-breadcrumb {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.demo-breadcrumb ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.demo-breadcrumb li {
+    display: flex;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.95rem;
+}
+
+.demo-breadcrumb li.active {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.demo-breadcrumb button {
+    background: none;
+    border: none;
+    color: #818cf8;
+    cursor: pointer;
+    font-size: inherit;
+    padding: 0;
+    transition: color 0.2s;
+    font-family: inherit;
+}
+
+.demo-breadcrumb button:hover {
+    color: #a5b4fc;
+    text-decoration: underline;
+}
+
+.demo-breadcrumb .separator {
+    margin-left: 8px;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.demo-label {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+}
+
+.folder-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 16px;
+}
+
+.folder-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.folder-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+    border-color: rgba(129, 140, 248, 0.3);
+}
+
+.folder-icon {
+    font-size: 2rem;
+    color: #e2e8f0;
+}
+
+.folder-name {
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.empty-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 12px;
+    opacity: 0.5;
+}

@@ -1,0 +1,95 @@
+<!-- Windows 95 Taskbar (Header) -->
+<header class="win-taskbar win-outset fixed top-0 left-0 w-full z-50 flex items-center px-1 py-1 h-[40px] select-none">
+
+    <!-- Start Button Clone -->
+    <div class="win-btn font-bold flex items-center gap-1 mr-4 px-2 py-1 active:border-inset cursor-pointer"
+        routerLink="/inicio">
+        <img src="assets/iconos-w/ic22.png" class="h-5 w-5" alt="Start">
+        <span class="font-bold">Inicio</span>
+    </div>
+
+    <!-- Separator -->
+    <div class="w-[2px] h-[80%] bg-[#808080] border-r border-white mx-1"></div>
+
+    <!-- Navigation Buttons (Taskbar Items) -->
+    <nav class="flex-1 flex gap-1 overflow-x-auto px-2">
+        <a routerLink="/" routerLinkActive="active-app" [routerLinkActiveOptions]="{ exact: true }"
+            class="win-btn flex items-center gap-2 min-w-[100px] text-sm truncate no-underline hover:text-black">
+            <img src="assets/iconos-w/ic1.png" class="h-4 w-4" alt="Home">
+            Inicio
+        </a>
+        <a routerLink="/elementos" routerLinkActive="active-app"
+            class="win-btn flex items-center gap-2 min-w-[120px] text-sm truncate no-underline hover:text-black">
+            <img src="assets/iconos-w/ic15.png" class="h-4 w-4" alt="Elements">
+            Elementos
+        </a>
+        <a routerLink="/menu" routerLinkActive="active-app"
+            class="win-btn flex items-center gap-2 min-w-[100px] text-sm truncate no-underline hover:text-black">
+            <img src="assets/iconos-w/ic23.png" class="h-4 w-4" alt="Menu">
+            Menú
+        </a>
+        <a routerLink="/breadcrumbs" routerLinkActive="active-app"
+            class="win-btn flex items-center gap-2 min-w-[130px] text-sm truncate no-underline hover:text-black">
+            <img src="assets/iconos-w/ic4.png" class="h-4 w-4" alt="Breadcrumbs">
+            Breadcrumbs
+        </a>
+        <a routerLink="/mapa-sitio" routerLinkActive="active-app"
+            class="win-btn flex items-center gap-2 min-w-[110px] text-sm truncate no-underline hover:text-black">
+            <img src="assets/iconos-w/ic8.png" class="h-4 w-4" alt="Map">
+            Mapa
+        </a>
+    </nav>
+
+    <!-- Search Bar (Restored & Retro-fied) -->
+    <form class="flex items-center gap-1 mx-2" (submit)="$event.preventDefault(); goSearch()">
+        <input class="win-inset h-[22px] px-1 text-sm font-mono w-[120px] outline-none" placeholder="Buscar..."
+            [(ngModel)]="quickQuery" name="quickQuery" />
+        <button type="button" (click)="goSearch()" class="win-btn h-[24px] flex items-center gap-1 active:border-inset">
+            <img src="assets/iconos-w/ic17.png" class="h-3 w-3" alt="Search">
+            <span class="text-xs font-bold">Ir</span>
+        </button>
+    </form>
+
+    <!-- Clock Tray -->
+    <div class="win-inset px-3 py-0.5 text-xs font-mono ml-2 flex items-center gap-1">
+        <img src="assets/iconos-w/ic16.png" class="h-3 w-3" alt="Audio">
+        <span>12:00 PM</span>
+    </div>
+
+</header>
+
+<!-- Main Desktop Area -->
+<main class="pt-[50px] px-2 pb-2 h-screen box-border flex flex-col gap-2">
+    <!-- Breadcrumbs Component -->
+    <app-breadcrumbs class="block mb-2"></app-breadcrumbs>
+
+    <!-- Active Application Window -->
+    <div class="win-outset p-1 h-full flex flex-col bg-[#C0C0C0]">
+        <!-- Title Bar -->
+        <div class="bg-[#000080] text-white px-2 py-0.5 flex justify-between items-center font-bold text-sm mb-1">
+            <span class="flex items-center gap-2">
+                <img src="assets/iconos-w/ic15.png" class="h-4 w-4 invert bg-transparent"
+                    style="filter: brightness(0) invert(1);">
+                Navegador Web - Sitio Estructura
+            </span>
+            <div class="flex gap-0.5">
+                <button
+                    class="win-btn px-1 py-0 h-4 w-4 flex items-center justify-center text-[10px] leading-none">_</button>
+                <button
+                    class="win-btn px-1 py-0 h-4 w-4 flex items-center justify-center text-[10px] leading-none">□</button>
+                <button
+                    class="win-btn px-1 py-0 h-4 w-4 flex items-center justify-center text-[10px] leading-none">X</button>
+            </div>
+        </div>
+
+        <!-- Window Content (White Area) -->
+        <div class="win-inset bg-white flex-1 overflow-auto p-4 relative text-black">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</main>
+
+<!-- Pie de página. También fijo. -->
+<footer class="footer font-general">
+    <small>Desarrollo Web Profesional</small>
+</footer>

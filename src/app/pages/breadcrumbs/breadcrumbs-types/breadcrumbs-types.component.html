@@ -1,0 +1,185 @@
+<div class="p-4 max-w-5xl mx-auto font-sans text-black">
+
+    <!-- Main Window: File Explorer Style -->
+    <div class="retro-window win-outset p-1 bg-[#C0C0C0] h-[85vh] flex flex-col">
+
+        <!-- Title Bar -->
+        <div class="bg-[#000080] text-white px-2 py-0.5 flex justify-between items-center font-bold text-sm mb-1">
+            <span class="flex items-center gap-2">
+                <img src="assets/iconos-w/ic4.png" class="h-4 w-4" alt="Explorer">
+                Explorador de Breadcrumbs - C:\Sistema\Navegación
+            </span>
+            <div class="flex gap-0.5">
+                <button
+                    class="win-btn px-1 py-0 h-4 w-4 flex items-center justify-center text-[10px] leading-none">_</button>
+                <button
+                    class="win-btn px-1 py-0 h-4 w-4 flex items-center justify-center text-[10px] leading-none">□</button>
+                <button
+                    class="win-btn px-1 py-0 h-4 w-4 flex items-center justify-center text-[10px] leading-none">X</button>
+            </div>
+        </div>
+
+        <!-- Menu Bar -->
+        <div class="flex gap-4 px-2 py-0.5 text-sm mb-1">
+            <span class="underline decoration-1 underline-offset-2">A</span>rchivo
+            <span class="underline decoration-1 underline-offset-2">E</span>dicion
+            <span class="underline decoration-1 underline-offset-2">V</span>er
+            <span class="underline decoration-1 underline-offset-2">H</span>erramientas
+            <span class="underline decoration-1 underline-offset-2">A</span>yuda
+        </div>
+
+        <!-- Toolbar Line -->
+        <div class="win-outset border-t border-white mb-2 p-1 flex gap-2 items-center">
+            <span class="text-xs text-gray-600 ml-1">Dirección:</span>
+            <div class="win-inset bg-white px-2 py-0.5 text-sm w-full font-mono flex items-center">
+                C:\Aprendizaje\Breadcrumbs.exe
+            </div>
+        </div>
+
+        <!-- Main Split Content -->
+        <div class="flex flex-1 gap-2 p-1 overflow-hidden">
+
+            <!-- Sidebar (Tree View style) -->
+            <div class="w-64 win-inset bg-white p-2 overflow-y-auto hidden md:block">
+                <ul class="text-sm space-y-2 tree-view">
+                    <li>
+                        <div class="flex items-center gap-1 font-bold">
+                            <img src="assets/iconos-w/ic20.png" class="h-4 w-4" alt="Desktop"> Escritorio
+                        </div>
+                        <ul class="ml-4 space-y-1 mt-1 border-l border-dotted border-gray-400 pl-2">
+                            <li (click)="setSection('intro')" [class.bg-blue-800]="currentSection === 'intro'"
+                                [class.text-white]="currentSection === 'intro'"
+                                class="flex items-center gap-1 cursor-pointer hover:bg-[#000080] hover:text-white px-1">
+                                <img src="assets/iconos-w/ic1.png" class="h-3 w-3" alt="Intro"> Intro
+                            </li>
+                            <li (click)="setSection('types')" [class.bg-blue-800]="currentSection === 'types'"
+                                [class.text-white]="currentSection === 'types'"
+                                class="flex items-center gap-1 cursor-pointer hover:bg-[#000080] hover:text-white px-1">
+                                <img src="assets/iconos-w/ic4.png" class="h-3 w-3" alt="Folder"> Tipos
+                            </li>
+                            <li (click)="setSection('rules')" [class.bg-blue-800]="currentSection === 'rules'"
+                                [class.text-white]="currentSection === 'rules'"
+                                class="flex items-center gap-1 cursor-pointer hover:bg-[#000080] hover:text-white px-1">
+                                <img src="assets/iconos-w/ic12.png" class="h-3 w-3" alt="Check"> Reglas
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Main Viewing Area -->
+            <div class="flex-1 win-inset bg-white overflow-y-auto p-4 content-area">
+
+                <!-- SECTION: INTRO -->
+                <div *ngIf="currentSection === 'intro'" class="animate-fadeIn">
+                    <div class="mb-8 p-4 border border-dashed border-gray-400 bg-[#fffee0]">
+                        <h1 class="font-bold text-xl mb-2 flex items-center gap-2">
+                            <img src="assets/iconos-w/ic19.png" class="h-8 w-8 image-pixelated">
+                            Archivo LEÉME.txt
+                        </h1>
+                        <p class="font-mono text-sm">
+                            > Los breadcrumbs son como migas de pan.<br>
+                            > Te muestran dónde estás y cómo volver.<br>
+                            > Esencial para no perderse en el sistema.
+                        </p>
+                    </div>
+
+                    <!-- Interactive Demo -->
+                    <div class="mb-8">
+                        <fieldset class="border-2 border-white border-l-[#808080] border-t-[#808080] p-3 block">
+                            <legend class="px-2 font-bold mb-2">Simulación Interactiva</legend>
+
+                            <!-- Address Bar -->
+                            <div class="flex items-center gap-2 mb-2 bg-[#C0C0C0] p-1 border border-gray-500">
+                                <span class="text-xs">Ruta:</span>
+                                <div
+                                    class="bg-white border border-gray-600 px-2 py-0.5 text-xs w-full flex items-center h-6">
+                                    @for (crumb of currentPath; track $index; let last = $last) {
+                                    <span class="flex items-center">
+                                        <button class="hover:bg-blue-600 hover:text-white px-1"
+                                            (click)="navigate($index)">{{ crumb }}</button>
+                                        @if (!last) { <span class="mx-1 text-gray-400">></span> }
+                                    </span>
+                                    }
+                                </div>
+                            </div>
+
+                            <!-- Folder View -->
+                            <div class="bg-white border-2 border-inset p-4 min-h-[200px]">
+                                @if (currentFolders.length > 0) {
+                                <div class="grid grid-cols-4 gap-4">
+                                    @for (folder of currentFolders; track folder) {
+                                    <button class="flex flex-col items-center gap-1 group w-20"
+                                        (click)="enterFolder(folder)">
+                                        <img src="assets/iconos-w/ic4.png"
+                                            class="w-10 h-10 group-hover:opacity-80 transition-none image-pixelated">
+                                        <span
+                                            class="text-xs text-center truncate w-full group-hover:bg-[#000080] group-hover:text-white px-1">
+                                            {{ folder }}
+                                        </span>
+                                    </button>
+                                    }
+                                </div>
+                                } @else {
+                                <div class="flex flex-col items-center justify-center h-full text-gray-500">
+                                    <img src="assets/iconos-w/ic6.png"
+                                        class="w-12 h-12 grayscale opacity-50 mb-2 image-pixelated">
+                                    <p class="text-xs">Carpeta vacía (0 bytes)</p>
+                                </div>
+                                }
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+
+                <!-- SECTION: TYPOS (Restored) -->
+                <div *ngIf="currentSection === 'types'" class="animate-fadeIn">
+                    <h2 class="font-bold text-lg mb-4 border-b-2 border-gray-300 pb-1">Tipos de Breadcrumbs</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        @for (type of breadcrumbTypes; track type.title) {
+                        <div
+                            class="flex flex-col items-center p-4 hover:bg-[#e0e0e0] border border-transparent hover:border-gray-400 hover:border-dotted cursor-default text-center">
+                            <img src="assets/iconos-w/ic15.png" class="w-12 h-12 mb-2 image-pixelated">
+                            <h3 class="font-bold text-black text-sm">{{ type.title }}</h3>
+                            <p class="text-xs text-gray-600 mt-1 mb-2">{{ type.description }}</p>
+                            <button class="win-btn px-2 py-1 text-xs">Ver Detalles</button>
+                        </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- SECTION: RULES (Restored) -->
+                <div *ngIf="currentSection === 'rules'" class="animate-fadeIn">
+                    <h2 class="font-bold text-lg mb-4 border-b-2 border-gray-300 pb-1">Reglas de Oro</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-2 bg-[#f0f0f0] border border-gray-300">
+                            <img src="assets/iconos-w/ic23.png" class="w-8 h-8 image-pixelated shrink-0">
+                            <div>
+                                <h3 class="font-bold text-sm text-red-600">❌ El último NO es clickeable</h3>
+                                <p class="text-xs mt-1">Representa la página actual. Hacerlo clickeable es redundante y
+                                    confuso para el usuario.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-2 bg-[#f0f0f0] border border-gray-300">
+                            <img src="assets/iconos-w/ic25.png" class="w-8 h-8 image-pixelated shrink-0">
+                            <div>
+                                <h3 class="font-bold text-sm text-green-700">✅ Empieza con "Inicio"</h3>
+                                <p class="text-xs mt-1">Es el ancla mental. Siempre debe haber una forma de volver al
+                                    "Escritorio" o raíz del sitio.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-2 bg-[#f0f0f0] border border-gray-300">
+                            <img src="assets/iconos-w/ic8.png" class="w-8 h-8 image-pixelated shrink-0">
+                            <div>
+                                <h3 class="font-bold text-sm text-blue-700">✅ Visibilidad constante</h3>
+                                <p class="text-xs mt-1">No los escondas. Deben estar visibles en la parte superior,
+                                    cerca de la barra de título.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

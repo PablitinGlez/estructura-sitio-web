@@ -1,0 +1,144 @@
+<div class="h-[85vh] flex items-center justify-center font-sans text-black p-4">
+
+    <!-- Find Files Window -->
+    <div class="retro-window win-outset bg-[#C0C0C0] w-full max-w-3xl flex flex-col shadow-2xl">
+
+        <!-- Title Bar -->
+        <div
+            class="bg-[#000080] text-white px-2 py-0.5 flex justify-between items-center font-bold text-sm select-none mb-1">
+            <span class="flex items-center gap-2">
+                <img src="assets/iconos-w/ic22.png" class="h-4 w-4" alt="Find">
+                Buscar: Todos los archivos
+            </span>
+            <div class="flex gap-0.5">
+                <button
+                    class="win-btn px-1 py-0 h-4 w-4 flex items-center justify-center text-[10px] leading-none">_</button>
+                <button
+                    class="win-btn px-1 py-0 h-4 w-4 flex items-center justify-center text-[10px] leading-none">X</button>
+            </div>
+        </div>
+
+        <!-- Menu Bar -->
+        <div class="flex gap-4 px-2 py-0.5 text-sm mb-1">
+            <span class="underline decoration-1 underline-offset-2">A</span>rchivo
+            <span class="underline decoration-1 underline-offset-2">E</span>dicion
+            <span class="underline decoration-1 underline-offset-2">V</span>er
+            <span class="underline decoration-1 underline-offset-2">O</span>pciones
+            <span class="underline decoration-1 underline-offset-2">A</span>yuda
+        </div>
+
+        <!-- Tabs Container -->
+        <div class="px-2 pt-1 flex gap-1 relative z-10">
+            <div
+                class="px-2 py-1 bg-[#C0C0C0] border-t border-l border-r border-white rounded-t-md relative -bottom-0.5 z-20 pb-2">
+                <span class="text-sm">Nombre y ubicación</span>
+            </div>
+            <div
+                class="px-2 py-1 bg-[#C0C0C0] border-t border-l border-r border-white rounded-t-md relative -bottom-0.5 text-gray-600">
+                <span class="text-sm">Fecha de modificación</span>
+            </div>
+            <div
+                class="px-2 py-1 bg-[#C0C0C0] border-t border-l border-r border-white rounded-t-md relative -bottom-0.5 text-gray-600">
+                <span class="text-sm">Avanzado</span>
+            </div>
+        </div>
+
+        <!-- Tab Content Area -->
+        <div
+            class="mx-2 mb-2 p-4 border border-white border-r-[#808080] border-b-[#808080] shadow-[1px_1px_0_#fff_inset] flex gap-4">
+
+            <!-- Inputs Column -->
+            <div class="flex-1 flex flex-col gap-3">
+                <div class="flex items-center gap-2">
+                    <label class="w-20 text-sm">N&ombrar:</label>
+                    <div class="flex-1 relative">
+                        <input type="text" class="w-full win-inset px-1 py-0.5 text-sm" [(ngModel)]="query"
+                            (keyup.enter)="doSearch()">
+                        <button
+                            class="absolute right-0 top-0 h-full w-4 win-btn flex items-center justify-center">▼</button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <label class="w-20 text-sm">Buscar en:</label>
+                    <div class="flex-1 relative">
+                        <select class="w-full win-inset px-1 py-0.5 text-sm appearance-none"
+                            [(ngModel)]="filters.section" (change)="doSearch()">
+                            <option value="todas">C:\SitioWeb (Todas)</option>
+                            <option *ngFor="let s of sections" [value]="s">C:\SitioWeb\{{ s }}</option>
+                        </select>
+                        <button
+                            class="absolute right-0 top-0 h-full w-4 win-btn flex items-center justify-center pointer-events-none">▼</button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 ml-20">
+                    <label class="flex items-center gap-1 text-sm">
+                        <input type="checkbox" checked class="accent-[#000080]"> Incluir subcarpetas
+                    </label>
+                    <button class="win-btn px-2 py-0.5 text-sm ml-4">Examinar...</button>
+                </div>
+            </div>
+
+            <!-- Action Buttons Column -->
+            <div class="w-24 flex flex-col gap-2">
+                <button class="win-btn px-2 py-1 text-sm font-bold" (click)="doSearch()">Buscar ahora</button>
+                <button class="win-btn px-2 py-1 text-sm" (click)="endSimulation()">Detener</button>
+                <button class="win-btn px-2 py-1 text-sm" (click)="clear()">Nueva búsqueda</button>
+            </div>
+        </div>
+
+        <!-- Results Area -->
+        <div class="flex-1 px-2 pb-2 overflow-hidden flex flex-col">
+            <div class="win-inset bg-white h-full overflow-y-auto flex-1 font-mono text-sm relative">
+
+                <table class="w-full border-collapse">
+                    <thead>
+                        <tr class="text-left bg-[#C0C0C0] sticky top-0 z-10">
+                            <th class="border-b border-r border-gray-400 px-1 py-0.5 font-normal w-1/2">Nombre</th>
+                            <th class="border-b border-r border-gray-400 px-1 py-0.5 font-normal w-1/4">En carpeta</th>
+                            <th class="border-b border-gray-400 px-1 py-0.5 font-normal w-1/4">Tamaño</th>
+                            <th class="border-b border-gray-400 px-1 py-0.5 font-normal w-1/4">Tipo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-container *ngIf="results$ | async as results">
+                            <tr *ngFor="let item of results" class="cursor-pointer hover:bg-[#000080] hover:text-white"
+                                [routerLink]="item.path">
+                                <td class="px-1 flex items-center gap-1 overflow-hidden whitespace-nowrap">
+                                    <img src="assets/iconos-w/ic23.png" class="h-3 w-3 image-pixelated">
+                                    {{ item.title }}
+                                </td>
+                                <td class="px-1 overflow-hidden whitespace-nowrap">C:\{{ item.section }}\</td>
+                                <td class="px-1 text-right">1KB</td>
+                                <td class="px-1">Archivo HTML</td>
+                            </tr>
+
+                            <tr *ngIf="results.length === 0 && query" class="pointer-events-none">
+                                <td colspan="4" class="px-1 py-4 text-center text-gray-500">
+                                    No se encontraron archivos.
+                                </td>
+                            </tr>
+                        </ng-container>
+
+                        <!-- Searching Animation State -->
+                        <div *ngIf="isSearching"
+                            class="absolute inset-0 flex items-center justify-center bg-white/50 z-20">
+                            <div class="flex flex-col items-center">
+                                <img src="assets/iconos-w/ic17.png" class="w-8 h-8 animate-bounce image-pixelated">
+                                <span class="text-xs bg-white px-1 border border-black mt-1">Buscando...</span>
+                            </div>
+                        </div>
+
+                    </tbody>
+                </table>
+
+            </div>
+
+            <!-- Status Bar -->
+            <div class="mt-1 border border-inset p-0.5 text-xs flex gap-4 text-gray-600 bg-[#C0C0C0]">
+                <span *ngIf="results$ | async as results">{{ results.length }} archivo(s) encontrados</span>
+            </div>
+        </div>
+    </div>
+</div>

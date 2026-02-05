@@ -1,0 +1,14 @@
+<div class="bg-black text-[#00FF00] font-mono p-4 h-[85vh] overflow-y-auto text-lg leading-relaxed select-text"
+    #scrollContainer (click)="focusInput(cmdInput)">
+
+    @for (line of lines; track line) {
+    <div class="whitespace-pre-wrap break-words">{{ line }}</div>
+    }
+
+    <div class="flex">
+        <span>{{ currentPath }}</span>
+        <input #cmdInput type="text"
+            class="bg-transparent border-none outline-none text-[#00FF00] flex-1 ml-1 font-mono uppercase caret-block"
+            [(ngModel)]="currentInput" (keydown.enter)="onEnter()" autocomplete="off" autofocus>
+    </div>
+</div>

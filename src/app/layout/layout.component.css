@@ -1,0 +1,75 @@
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+
+    /* Moved from Tailwind HTML */
+    background-color: rgba(0, 0, 0, 0.2);
+    /* bg-black/20 */
+    backdrop-filter: blur(4px);
+    /* backdrop-blur-sm */
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    /* border-white/15 */
+    border-radius: 0.75rem;
+    /* rounded-xl */
+}
+
+/* New Search Input Styles */
+.search-input {
+    background-color: rgba(255, 255, 255, 0.065);
+    /* bg-white/10 */
+    border: 1px solid rgba(255, 255, 255, 0.016);
+    /* border-white/10 */
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus,
+.search-input:hover {
+    background-color: rgba(255, 255, 255, 0.084);
+    /* focus/hover: bg-white/20 */
+    border-color: rgba(255, 255, 255, 0.25);
+    outline: none;
+}
+
+.brand {
+    font-size: 1.5rem;
+}
+
+.menu a {
+    /* Color handled by Tailwind (text-white) */
+    text-decoration: none;
+    margin-right: 0;
+    /* Removing margin-right as we use flex gap now */
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: color 0.3s ease;
+}
+
+.menu a:hover {
+    color: hsla(275, 89%, 74%, 0.959);
+}
+
+.menu a.active {
+    font-weight: 600;
+    /* Semibold */
+    color: hsla(275, 89%, 74%, 0.959);
+    /* Light Indigo for active state */
+    /* No underline as requested */
+    border-bottom: none;
+}
+
+
+
+.content {
+    padding: 20px;
+}
+
+.footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: #94a3b8;
+    /* Slate-400 - Muted text */
+    /* Background removed for transparency */
+}
